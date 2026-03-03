@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SteelCut Pro | Construction Optimization</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Outfit:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background: radial-gradient(circle at top left, #1a1c2c, #0d0e14);
+            color: #e2e8f0;
+            min-height: 100vh;
+        }
+        .header-font { font-family: 'Outfit', sans-serif; }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 1.5rem;
+        }
+        .accent-gradient {
+            background: linear-gradient(135deg, #3b82f6 0%, #8b5cf6 100%);
+        }
+        .input-dark {
+            background: rgba(15, 23, 42, 0.6);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: white;
+        }
+        .input-dark:focus {
+            border-color: #3b82f6;
+            outline: none;
+            box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.3);
+        }
+        .bar-container {
+            height: 40px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 8px;
+            overflow: hidden;
+            display: flex;
+            position: relative;
+        }
+        .segment {
+            height: 100%;
+            border-right: 1px solid rgba(0,0,0,0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.7rem;
+            font-weight: bold;
+            color: white;
+            transition: transform 0.2s;
+        }
+        .segment:hover {
+            filter: brightness(1.2);
+            cursor: help;
+        }
+        .waste {
+            background: repeating-linear-gradient(
+                45deg,
+                rgba(239, 68, 68, 0.2),
+                rgba(239, 68, 68, 0.2) 10px,
+                rgba(239, 68, 68, 0.1) 10px,
+                rgba(239, 68, 68, 0.1) 20px
+            );
+        }
+    </style>
+</head>
+<body class="p-4 md:p-8">
+    <div class="max-w-6xl mx-auto">
+        <!-- Header -->
+        <header class="flex flex-col md:flex-row justify-between items-center mb-10 gap-4">
+            <div>
+                <h1 class="header-font text-4xl font-bold tracking-tight text-white mb-1">
+                    SteelCut <span class="text-blue-500">Pro</span>
+                </h1>
+                <p class="text-slate-400 text-sm">Industrial Waste Optimization for Construction Contractors</p>
+            </div>
+            <div class="flex gap-4">
+                <div class="glass-card px-4 py-2 flex items-center gap-2">
+                    <span class="w-3 h-3 rounded-full bg-green-500 animate-pulse"></span>
+                    <span class="text-xs font-semibold uppercase tracking-widest text-slate-300">Solver Active</span>
+                </div>
+            </div>
+        </header>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+            <!-- Left Column: Inputs -->
+            <div class="lg:col-span-4 space-y-6">
+                <!-- Master Bar Settings -->
+                <section class="glass-card p-6">
+                    <h2 class="text-lg font-semibold mb-4 flex items-center gap-2">
+                        <svg class="w-5 h-5 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path></svg>
+                        Stock Inventory
+                    </h2>
+                    <div class="space-y-3">
+                        <label class="flex items-center group cursor-pointer">
+                            <input type="checkbox" id="stock40" checked class="w-4 h-4 rounded border-slate-700 bg-slate-900 text-blue-600 focus:ring-blue-500">
+                            <span class="ml-3 text-slate-300 group-hover:text-white transition-colors">40ft Master Bar</span>
+                        </label>
+                        <label class="flex items-center group cursor-pointer">
+                            <input type="checkbox" id="stock60" checked class="w-4 h-4 rounded border-slate-700 bg-slate-900 text-blue-600 focus:ring-blue-500">
+                            <span class="ml-3 text-slate-300 group-hover:text-white transition-colors">60ft Master Bar</span>
+                        </label>
+                    </div>
+                </section>
+
+                <!-- Cut Requirements -->
+                <section class="glass-card p-6">
+                    <div class="flex justify-between items-center mb-4">
+                        <h2 class="text-lg font-semibold flex items-center gap-2">
+                            <svg class="w-5 h-5 text-purple-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"></path></svg>
+                            Requirements
+                        </h2>
+                        <button onclick="addRow()" class="text-xs bg-slate-800 hover:bg-slate-700 text-slate-300 px-3 py-1 rounded-full transition-all border border-slate-700">
+                            + Add Row
+                        </button>
+                    </div>
+                    <div class="space-y-4 max-h-[400px] overflow-y-auto pr-2 custom-scrollbar" id="requirements-list">
+                        <!-- Initial Rows -->
+                        <div class="requirement-row grid grid-cols-2 gap-3 pb-3 border-b border-slate-800">
+                            <div>
+                                <label class="block text-[10px] uppercase font-bold text-slate-500 mb-1">Length (ft)</label>
+                                <input type="number" class="w-full rounded-lg px-3 py-2 text-sm input-dark req-length" value="12" min="1" step="0.1">
+                            </div>
+                            <div>
+                                <label class="block text-[10px] uppercase font-bold text-slate-500 mb-1">Qty</label>
+                                <input type="number" class="w-full rounded-lg px-3 py-2 text-sm input-dark req-qty" value="5" min="1">
+                            </div>
+                        </div>
+                    </div>
+                    <button onclick="calculate()" class="w-full mt-6 accent-gradient text-white font-bold py-3 rounded-xl shadow-lg shadow-blue-500/20 hover:scale-[1.02] active:scale-95 transition-all">
+                        Optimize Cuts
+                    </button>
+                </section>
+            </div>
+
+            <!-- Right Column: Results -->
+            <div class="lg:col-span-8 space-y-6">
+                <!-- Summary Stats -->
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4" id="stats-container" style="display: none;">
+                    <div class="glass-card p-4 text-center">
+                        <p class="text-slate-400 text-xs uppercase font-bold mb-1">Total Bars Used</p>
+                        <p class="text-2xl font-bold text-white" id="stat-total-bars">-</p>
+                    </div>
+                    <div class="glass-card p-4 text-center">
+                        <p class="text-slate-400 text-xs uppercase font-bold mb-1">Efficiency</p>
+                        <p class="text-2xl font-bold text-green-400" id="stat-efficiency">-%</p>
+                    </div>
+                    <div class="glass-card p-4 text-center">
+                        <p class="text-slate-400 text-xs uppercase font-bold mb-1">Total Waste</p>
+                        <p class="text-2xl font-bold text-red-400" id="stat-waste">- ft</p>
+                    </div>
+                </div>
+
+                <!-- Analysis/Placeholder -->
+                <div id="results-placeholder" class="glass-card flex flex-col items-center justify-center p-20 text-center opacity-50">
+                    <svg class="w-16 h-16 text-slate-600 mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 3.055A9.001 9.001 0 1020.945 13H11V3.055z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.488 9H15V3.512A9.025 9.025 0 0120.488 9z"></path></svg>
+                    <p class="text-slate-500 italic">Enter requirements and click "Optimize" to view the cutting map.</p>
+                </div>
+
+                <!-- Cutting Map -->
+                <div id="results-panel" class="space-y-4" style="display: none;">
+                    <h2 class="text-xl font-bold header-font">Cutting Map</h2>
+                    <div id="cutting-map" class="space-y-4">
+                        <!-- Bars injected here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const COLORS = [
+            '#3b82f6', '#8b5cf6', '#ec4899', '#f59e0b', 
+            '#10b981', '#06b6d4', '#6366f1', '#f43f5e'
+        ];
+
+        function addRow() {
+            const container = document.getElementById('requirements-list');
+            const row = document.createElement('div');
+            row.className = 'requirement-row grid grid-cols-2 gap-3 pb-3 border-b border-slate-800 animate-in fade-in duration-300';
+            row.innerHTML = `
+                <div>
+                    <input type="number" class="w-full rounded-lg px-3 py-2 text-sm input-dark req-length" placeholder="Length" min="1" step="0.1">
+                </div>
+                <div class="relative">
+                    <input type="number" class="w-full rounded-lg px-3 py-2 text-sm input-dark req-qty" placeholder="Qty" min="1">
+                    <button onclick="this.parentElement.parentElement.remove()" class="absolute -right-2 -top-2 bg-red-500/20 text-red-500 hover:bg-red-500 hover:text-white rounded-full p-1 transition-all">
+                        <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M6 18L18 6M6 6l12 12"></path></svg>
+                    </button>
+                </div>
+            `;
+            container.appendChild(row);
+        }
+
+        function calculate() {
+            const lengths = Array.from(document.querySelectorAll('.req-length')).map(i => parseFloat(i.value));
+            const quantities = Array.from(document.querySelectorAll('.req-qty')).map(i => parseInt(i.value));
+            
+            // Filter invalid inputs
+            const requirements = [];
+            for(let i=0; i<lengths.length; i++) {
+                if(!isNaN(lengths[i]) && !isNaN(quantities[i])) {
+                    for(let q=0; q<quantities[i]; q++) {
+                        requirements.push(lengths[i]);
+                    }
+                }
+            }
+
+            if(requirements.length === 0) {
+                alert("Please enter at least one requirement.");
+                return;
+            }
+
+            const stock40 = document.getElementById('stock40').checked;
+            const stock60 = document.getElementById('stock60').checked;
+            const availableStock = [];
+            if(stock60) availableStock.push(60);
+            if(stock40) availableStock.push(40);
+
+            if(availableStock.length === 0) {
+                alert("Please select at least one stock bar size.");
+                return;
+            }
+
+            // Check if any requirement is too large
+            const maxStock = Math.max(...availableStock);
+            if(requirements.some(r => r > maxStock)) {
+                alert(`One or more requirements exceed the maximum stock length (${maxStock}ft).`);
+                return;
+            }
+
+            // FFD Algorithm
+            // 1. Sort requirements descending
+            requirements.sort((a,b) => b - a);
+
+            const bars = [];
+            
+            requirements.forEach((req, idx) => {
+                let placed = false;
+                
+                // Try to fit in existing bars
+                for(let bar of bars) {
+                    if(bar.remaining >= req) {
+                        bar.cuts.push({ length: req, color: COLORS[idx % COLORS.length] });
+                        bar.remaining -= req;
+                        placed = true;
+                        break;
+                    }
+                }
+
+                // If not placed, pull a new bar
+                if(!placed) {
+                    // Decide which bar size to pull (simple greedy choice for this demo: smallest that fits)
+                    // In a more complex solver, we'd look ahead, but FFD on fixed sizes usually pulls largest or fits best later.
+                    // We'll prioritize the bar that leaves less waste for THIS specific piece if multiple choices exist,
+                    // but standard FFD usually starts with a fixed size.
+                    // Let's pick the smallest bar that fits the requirement to minimize immediate waste.
+                    const bestBarContent = availableStock.filter(s => s >= req).sort((a,b) => a - b)[0];
+                    bars.push({
+                        total: bestBarContent,
+                        remaining: bestBarContent - req,
+                        cuts: [{ length: req, color: COLORS[idx % COLORS.length] }]
+                    });
+                }
+            });
+
+            renderResults(bars);
+        }
+
+        function renderResults(bars) {
+            const mapContainer = document.getElementById('cutting-map');
+            const placeholder = document.getElementById('results-placeholder');
+            const panel = document.getElementById('results-panel');
+            const stats = document.getElementById('stats-container');
+            
+            placeholder.style.display = 'none';
+            panel.style.display = 'block';
+            stats.style.display = 'grid';
+            mapContainer.innerHTML = '';
+
+            let totalLengthUsed = 0;
+            let totalWaste = 0;
+            let totalStockLength = 0;
+
+            bars.forEach((bar, i) => {
+                totalStockLength += bar.total;
+                totalWaste += bar.remaining;
+                
+                const barEl = document.createElement('div');
+                barEl.className = 'glass-card p-4 space-y-3';
+                
+                let cutsHtml = bar.cuts.map(c => {
+                    const width = (c.length / bar.total) * 100;
+                    return `<div class="segment" style="width: ${width}%; background-color: ${c.color}" title="${c.length}ft slice">${c.length}ft</div>`;
+                }).join('');
+
+                const wasteWidth = (bar.remaining / bar.total) * 100;
+                if(wasteWidth > 0) {
+                    cutsHtml += `<div class="segment waste" style="width: ${wasteWidth}%" title="${bar.remaining.toFixed(2)}ft waste"></div>`;
+                }
+
+                barEl.innerHTML = `
+                    <div class="flex justify-between text-xs text-slate-400 font-semibold px-1">
+                        <span>#${i+1} - ${bar.total}ft Bar</span>
+                        <span class="text-red-400">${bar.remaining.toFixed(2)}ft waste</span>
+                    </div>
+                    <div class="bar-container">
+                        ${cutsHtml}
+                    </div>
+                `;
+                mapContainer.appendChild(barEl);
+            });
+
+            document.getElementById('stat-total-bars').textContent = bars.length;
+            document.getElementById('stat-waste').textContent = `${totalWaste.toFixed(1)} ft`;
+            const efficiency = ((totalStockLength - totalWaste) / totalStockLength * 100).toFixed(1);
+            document.getElementById('stat-efficiency').textContent = `${efficiency}%`;
+        }
+    </script>
+</body>
+</html>
